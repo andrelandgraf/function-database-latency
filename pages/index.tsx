@@ -3,6 +3,14 @@ import { useCallback, useState } from "react";
 import { Select, SelectItem } from "@tremor/react";
 import Head from "next/head";
 
+const title = "Neon Postgres latency on Vercel Fluid Compute";
+const description =
+  "Compare TCP, HTTP, and WebSocket queries from Vercel Fluid Compute to Neon Postgres. Measure query time and end-to-end latency for one or more queries.";
+const url = "https://function-database-latency-sigma.vercel.app/";
+const image = `${url}fluid-compute-latency.png`;
+const imageAlt =
+  "Area chart comparing Neon Postgres query latency on Vercel Fluid Compute over TCP, HTTP, and WebSockets.";
+
 const DATA_SERVICE_NAMES = {
   "neon-tcp": "Neon pg (TCP)",
   "neon-http": "Neon HTTP",
@@ -102,30 +110,34 @@ export default function Page() {
   return (
     <main className="p-6 max-w-5xl flex flex-col gap-3 m-auto">
       <Head>
-        <title>Neon Database Latency - Vercel Fluid Compute</title>
-        <meta
-          name="description"
-          content="Observe the latency querying Neon with different connection methods from Vercel Fluid Compute"
+        <title>{title}</title>
+        <meta name="description" content={description} />
+        <link rel="canonical" href={url} />
+        <link
+          rel="icon"
+          href="/favicon.ico"
+          sizes="16x16 32x32 48x48 256x256"
+          type="image/x-icon"
         />
-        <link rel="icon" href="/favicon.ico" />
-        <meta
-          property="og:title"
-          content="Neon Database Latency - Vercel Fluid Compute"
-        />
-        <meta
-          property="og:description"
-          content="Observe the latency querying Neon with different connection methods from Vercel Fluid Compute"
+        <link
+          rel="apple-touch-icon"
+          href="/apple-touch-icon.png"
+          sizes="180x180"
         />
         <meta property="og:type" content="website" />
-        <meta name="twitter:card" content="summary" />
-        <meta
-          name="twitter:title"
-          content="Neon Database Latency - Vercel Fluid Compute"
-        />
-        <meta
-          name="twitter:description"
-          content="Observe the latency querying Neon with different connection methods from Vercel Fluid Compute"
-        />
+        <meta property="og:url" content={url} />
+        <meta property="og:title" content={title} />
+        <meta property="og:description" content={description} />
+        <meta property="og:image" content={image} />
+        <meta property="og:image:type" content="image/png" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content={imageAlt} />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={title} />
+        <meta name="twitter:description" content={description} />
+        <meta name="twitter:image" content={image} />
+        <meta name="twitter:image:alt" content={imageAlt} />
       </Head>
 
       <h1 className="text-2xl font-bold">
