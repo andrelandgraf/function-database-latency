@@ -2,7 +2,7 @@
 
 This demo helps observe the latency characteristics of querying Neon database from [Vercel Fluid Compute](https://vercel.com/docs/functions) using different transport protocols and connection methods.
 
-https://db-latency.vercel.app
+https://function-database-latency-sigma.vercel.app/
 
 ## Providers
 
